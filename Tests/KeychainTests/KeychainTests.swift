@@ -1,17 +1,18 @@
 import Testing
+import Foundation
 @testable import Keychain
 
 @Suite
 struct KeychainTests {
 
-    let testService = "testService"
-    let testAccount = "testAccount"
-    let testData = "mocked data".data(using: .utf8)!
+    let testService: String = "testService"
+    let testAccount: String = "testAccount"
+    let testData: Data = "mocked data".data(using: .utf8)!
 
     @Test
     func testSaveAndReadWithMock() {
-        let mockClient = MockKeychainClient()
-        let keychain = Keychain(service: testService, account: testAccount, client: mockClient)
+        let mockClient: MockKeychainClient = MockKeychainClient()
+        let keychain: Keychain = Keychain(service: testService, account: testAccount, client: mockClient)
 
         keychain.save(testData)
         let result = keychain.read()

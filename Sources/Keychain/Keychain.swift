@@ -21,7 +21,7 @@ class Keychain {
     }
 
     func save(_ data: Data) {
-        let query = [
+        let query: CFDictionary = [
             kSecValueData: data,
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service,
@@ -36,18 +36,18 @@ class Keychain {
     }
 
     func update(_ data: Data) {
-        let query = [
+        let query: CFDictionary = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service,
             kSecAttrAccount: account
         ] as CFDictionary
 
-        let attributes = [kSecValueData: data] as CFDictionary
+        let attributes: CFDictionary = [kSecValueData: data] as CFDictionary
         let _ = client.update(query, attributes)
     }
 
     func read() -> Data? {
-        let query = [
+        let query: CFDictionary = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service,
             kSecAttrAccount: account,
@@ -55,13 +55,13 @@ class Keychain {
         ] as CFDictionary
 
         var result: AnyObject?
-        let status = client.copyMatching(query, &result)
+        let status: OSStatus = client.copyMatching(query, &result)
 
         return (status == errSecSuccess) ? result as? Data : nil
     }
 
     func delete() {
-        let query = [
+        let query: CFDictionary = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service,
             kSecAttrAccount: account
