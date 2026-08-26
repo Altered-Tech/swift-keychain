@@ -79,7 +79,10 @@ public final class MockKeychainClient: KeychainClient {
         }
 
         let compositeKey = key(service: service, account: account)
-        storage.removeValue(forKey: compositeKey)
+        guard storage.removeValue(forKey: compositeKey) != nil else {
+            return errSecItemNotFound
+        }
+
         return errSecSuccess
     }
 }

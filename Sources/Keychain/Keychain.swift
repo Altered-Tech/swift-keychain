@@ -20,7 +20,8 @@ public class Keychain {
         self.client = client
     }
 
-    public func save(_ data: Data) {
+    @discardableResult
+    public func save(_ data: Data) -> OSStatus {
         let query = [
             kSecValueData: data,
             kSecClass: kSecClassGenericPassword,
@@ -31,11 +32,14 @@ public class Keychain {
         let status = client.add(query)
 
         if status == errSecDuplicateItem {
-            update(data)
+            return update(data)
         }
+
+        return status
     }
 
-    public func update(_ data: Data) {
+    @discardableResult
+    public func update(_ data: Data) -> OSStatus {
         let query = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service,
@@ -43,7 +47,7 @@ public class Keychain {
         ] as CFDictionary
 
         let attributes = [kSecValueData: data] as CFDictionary
-        let _ = client.update(query, attributes)
+        return client.update(query, attributes)
     }
 
     public func read() -> Data? {
@@ -60,13 +64,14 @@ public class Keychain {
         return (status == errSecSuccess) ? result as? Data : nil
     }
 
-    public func delete() {
+    @discardableResult
+    public func delete() -> OSStatus {
         let query = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service,
             kSecAttrAccount: account
         ] as CFDictionary
 
-        let _ = client.delete(query)
+        return client.delete(query)
     }
 }

@@ -42,4 +42,24 @@ struct KeychainTests {
         let result = keychain.read()
         #expect(result == nil)
     }
+
+    @Test
+    func testSaveReturnsSuccessStatus() {
+        let mockClient = MockKeychainClient()
+        let keychain = Keychain(service: testService, account: testAccount, client: mockClient)
+
+        let status = keychain.save(testData)
+
+        #expect(status == errSecSuccess)
+    }
+
+    @Test
+    func testDeleteOfMissingItemReturnsFailureStatus() {
+        let mockClient = MockKeychainClient()
+        let keychain = Keychain(service: testService, account: testAccount, client: mockClient)
+
+        let status = keychain.delete()
+
+        #expect(status == errSecItemNotFound)
+    }
 }
