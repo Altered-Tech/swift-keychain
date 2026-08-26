@@ -62,4 +62,14 @@ struct KeychainTests {
 
         #expect(status == errSecItemNotFound)
     }
+
+    @Test
+    func testUpdateOfMissingItemReturnsFailureStatus() {
+        let mockClient = MockKeychainClient()
+        let keychain = Keychain(service: testService, account: testAccount, client: mockClient)
+
+        let status = keychain.update(testData)
+
+        #expect(status == errSecItemNotFound)
+    }
 }

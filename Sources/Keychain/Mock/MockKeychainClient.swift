@@ -48,6 +48,10 @@ public final class MockKeychainClient: KeychainClient {
         }
 
         let compositeKey = key(service: service, account: account)
+        guard storage[compositeKey] != nil else {
+            return errSecItemNotFound
+        }
+
         storage[compositeKey] = data
         return errSecSuccess
     }
