@@ -14,15 +14,11 @@ public final class MockKeychainClient: KeychainClient {
     public init() {}
 
     private func stringValue(from dict: CFDictionary, key: CFString) -> String? {
-        let ptr = CFDictionaryGetValue(dict, Unmanaged.passUnretained(key).toOpaque())
-        guard let value = ptr else { return nil }
-        return unsafeBitCast(value, to: AnyObject.self) as? String
+        (dict as NSDictionary)[key as String] as? String
     }
 
     private func dataValue(from dict: CFDictionary, key: CFString) -> Data? {
-        let ptr = CFDictionaryGetValue(dict, Unmanaged.passUnretained(key).toOpaque())
-        guard let value = ptr else { return nil }
-        return unsafeBitCast(value, to: AnyObject.self) as? Data
+        (dict as NSDictionary)[key as String] as? Data
     }
 
     func key(service: String, account: String) -> String {
