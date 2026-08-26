@@ -7,7 +7,7 @@
 
 // This is from https://www.swiftdevjournal.com/saving-passwords-in-the-keychain-in-swift/
 
-import AuthenticationServices
+import Foundation
 
 public class Keychain {
     public let service: String

@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import AuthenticationServices
 
 public final class MockKeychainClient: KeychainClient {
     public var storage: [String: Data] = [:]
