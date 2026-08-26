@@ -8,8 +8,10 @@
 import Foundation
 import AuthenticationServices
 
-final class MockKeychainClient: KeychainClient {
-    var storage: [String: Data] = [:]
+public final class MockKeychainClient: KeychainClient {
+    public var storage: [String: Data] = [:]
+
+    public init() {}
 
     private func stringValue(from dict: CFDictionary, key: CFString) -> String? {
         let ptr = CFDictionaryGetValue(dict, Unmanaged.passUnretained(key).toOpaque())
@@ -27,7 +29,7 @@ final class MockKeychainClient: KeychainClient {
         return "\(service):\(account)"
     }
 
-    func add(_ query: CFDictionary) -> OSStatus {
+    public func add(_ query: CFDictionary) -> OSStatus {
         guard let service = stringValue(from: query, key: kSecAttrService),
               let account = stringValue(from: query, key: kSecAttrAccount),
               let data = dataValue(from: query, key: kSecValueData) else {
@@ -43,7 +45,7 @@ final class MockKeychainClient: KeychainClient {
         return errSecSuccess
     }
 
-    func update(_ query: CFDictionary, _ attributes: CFDictionary) -> OSStatus {
+    public func update(_ query: CFDictionary, _ attributes: CFDictionary) -> OSStatus {
         guard let service = stringValue(from: query, key: kSecAttrService),
               let account = stringValue(from: query, key: kSecAttrAccount),
               let data = dataValue(from: attributes, key: kSecValueData) else {
@@ -55,7 +57,7 @@ final class MockKeychainClient: KeychainClient {
         return errSecSuccess
     }
 
-    func copyMatching(_ query: CFDictionary, _ result: UnsafeMutablePointer<AnyObject?>) -> OSStatus {
+    public func copyMatching(_ query: CFDictionary, _ result: UnsafeMutablePointer<AnyObject?>) -> OSStatus {
         guard let service = stringValue(from: query, key: kSecAttrService),
               let account = stringValue(from: query, key: kSecAttrAccount) else {
             return errSecParam
@@ -70,7 +72,7 @@ final class MockKeychainClient: KeychainClient {
         return errSecSuccess
     }
 
-    func delete(_ query: CFDictionary) -> OSStatus {
+    public func delete(_ query: CFDictionary) -> OSStatus {
         guard let service = stringValue(from: query, key: kSecAttrService),
               let account = stringValue(from: query, key: kSecAttrAccount) else {
             return errSecParam
